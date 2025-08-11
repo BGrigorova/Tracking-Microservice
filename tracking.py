@@ -3,16 +3,15 @@ import json
 
 app = Flask(__name__)
 
+ORDERS_FILE = "orders.json"
 
 def load_orders():
-    """Take the incoming order file and convert it to a python data structure"""
-    with open("orders.json", "r") as f:
+    with open("ORDERS_FILE", "r") as f:
         return json.load(f)
 
 
 def save_orders(orders):
-    """Save the python data structure back into a json file"""
-    with open("orders.json", "w") as f:
+    with open("ORDERS_FILE", "w") as f:
         json.dump(orders, f, indent=4, sort_keys=True)
 
 
